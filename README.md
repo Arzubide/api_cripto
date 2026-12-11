@@ -4,7 +4,7 @@ API REST en **Java 21** (JAX-RS / Jersey 2 sobre **Tomcat 9**) que cifra y desci
 **Hill, DES, AES y RSA** y los modos de operación **ECB, CBC y CFB**.
 Las imágenes se guardan en **MariaDB sobre Alpine**.
 
-El frontend vive en otro repositorio y consume esta API en `http://localhost:8080/cripto/api`.
+El frontend vive en otro repositorio y consume esta API en `http://localhost:3001/cripto/api`.
 
 ---
 
@@ -25,11 +25,11 @@ Prueba que funciona:
 
 | Petición | Respuesta esperada |
 |---|---|
-| `GET http://localhost:8080/cripto/api/hola` | `{"mensaje":"hola cripto"}` |
-| `GET http://localhost:8080/cripto/api/estado` | `{"api":"ok","java":"21...","base_datos":"ok","tablas":["imagenes","imagenes_cifradas"]}` |
+| `GET http://localhost:3001/cripto/api/hola` | `{"mensaje":"hola cripto"}` |
+| `GET http://localhost:3001/cripto/api/estado` | `{"api":"ok","java":"21...","base_datos":"ok","tablas":["imagenes","imagenes_cifradas"]}` |
 
 ```powershell
-curl.exe http://localhost:8080/cripto/api/hola
+curl.exe http://localhost:3001/cripto/api/hola
 ```
 
 ### Comandos útiles
@@ -46,15 +46,23 @@ curl.exe http://localhost:8080/cripto/api/hola
 
 | Servicio | Contenedor | Desde tu PC |
 |---|---|---|
-| API (Tomcat) | `cripto_api:8080` | `localhost:8080` |
+| API (Tomcat) | `cripto_api:8080` | `localhost:3001` (fijo) |
 | MariaDB | `cripto_db:3306` | `localhost:3307` (usuario `root`, password `root`, BD `cripto`) |
 
-Si el puerto ya está ocupado en tu máquina, crea un archivo `.env` junto a `docker-compose.yml`:
+La API **siempre** queda en el puerto `3001` (el frontend corre en el `3000`). Si el `3001` está ocupado,
+libera ese puerto en tu máquina.
+
+Si el puerto `3307` de la BD está ocupado, crea un archivo `.env` junto a `docker-compose.yml`:
 
 ```env
-API_PORT=8081
 DB_PORT=3308
 ```
+
+### CORS
+
+El frontend (`localhost:3000`) y la API (`localhost:3001`) son **orígenes distintos** para el navegador
+porque cambia el puerto. Por eso existe `shared/CorsFilter.java`: sin él, el navegador bloquea las
+respuestas de la API aunque todo corra en local.
 
 Puedes conectarte con DBeaver, MySQL Workbench, etc. a `localhost:3307` con root/root.
 
@@ -122,7 +130,7 @@ Para errores de validación basta con `throw new IllegalArgumentException("mensa
 ### Rutas base
 
 ```
-http://localhost:8080 / cripto / api / hola
+http://localhost:3001 / cripto / api / hola
                         │        │     └─ @Path de la route
                         │        └─ <url-pattern> en WEB-INF/web.xml
                         └─ nombre del .war (<finalName> en pom.xml)

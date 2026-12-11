@@ -18,7 +18,7 @@ RUN rm -rf /usr/local/tomcat/webapps/*
 # Driver JDBC en el classpath de Tomcat (lo necesita el pool de context.xml)
 COPY --from=build /app/target/tomcat-lib/*.jar /usr/local/tomcat/lib/
 
-# cripto.war  =>  http://localhost:8080/cripto/api/...
+# cripto.war  =>  http://localhost:3001/cripto/api/...
 COPY --from=build /app/target/cripto.war /usr/local/tomcat/webapps/cripto.war
 
 EXPOSE 8080

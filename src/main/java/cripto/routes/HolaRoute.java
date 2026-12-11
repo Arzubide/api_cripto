@@ -3,7 +3,7 @@
   ROUTE: solo define la URL, el método HTTP y los parámetros.
   No contiene lógica: delega todo al controller.
 
-  GET http://localhost:8080/cripto/api/hola
+  GET http://localhost:3001/cripto/api/hola
 */
 
 package cripto.routes;

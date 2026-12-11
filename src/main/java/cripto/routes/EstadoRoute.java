@@ -1,6 +1,6 @@
 /*
   EstadoRoute.java
-  GET http://localhost:8080/cripto/api/estado
+  GET http://localhost:3001/cripto/api/estado
   Sirve para comprobar que la API y la base de datos están arriba.
 */
 
