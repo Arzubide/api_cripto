@@ -1,0 +1,232 @@
+{
+  "info": {
+    "name": "API Cripto",
+    "description": "Cifrado de imágenes (AES, DES, Hill, RSA). La API corre en http://localhost:3001 con docker compose.\n\nFlujo: ejecuta un 'Cifrar' (ECB, CBC o CFB) y después 'Descifrar' (el modo se toma de la BD). Los scripts guardan id_cifrada en las variables de la colección. Abre la pestaña 'Visualize' de la respuesta para ver la imagen.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3001/cripto/api"
+    },
+    {
+      "key": "imagen_base64",
+      "value": "iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAYAAABU1PscAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAE9SURBVFhH7ZLBbcMwDEW1Wm9eJXeN42vn8CrtJCxoO43y+QtREoUkaB7w0IIoxEe4SV6chINXwx6wrsfPnESSmkVkO37f8I8fDxywHQdo6PUQJesRMHsS7g/YA79E1u32BbJec36B/WvcSClVnU2xQcOzSFqOQ5bzgGWFfydfODqL5pcxrMVfPlOfBD79AwzqcQfDvBL4lIAhI5owrwQ+BTBgVBPmlcCnAAaMasK8Evi0AJdHaMK8Evi0AJdHaMK8Evi0AJdHaMK8Evi0AJdHaMK8Evi0AJdHaMK8Evj0BBdHG0H1FVwaaQTVV3BppBFUX8GlEX5cvrtkvA/oEcO8MqoHKBgwKoZ5ZfyPAxSMGBHDvDLcBygY0qOCYV4ZTQcoGNTiFQzzymg+QMEwj7MYehkjmbOZv2Ey7wMezQ8DM/yL/bp1EwAAAABJRU5ErkJggg=="
+    },
+    {
+      "key": "id_cifrada",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Hola",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/hola"
+      }
+    },
+    {
+      "name": "Estado (API + BD)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/estado"
+      }
+    },
+    {
+      "name": "AES",
+      "item": [
+        {
+          "name": "Cifrar (ECB)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "if (r.id_cifrada) {",
+                  "  pm.collectionVariables.set('id_cifrada', r.id_cifrada);",
+                  "  pm.visualizer.set(`<p>AES {{modo}} - {{ancho}}x{{alto}} - id_cifrada {{id}}</p><img style=\"image-rendering:pixelated;width:480px\" src=\"data:image/png;base64,{{img}}\">`,",
+                  "    { img: r.imagen_cifrada, modo: r.modo, ancho: r.imagen_original.ancho, alto: r.imagen_original.alto, id: r.id_cifrada });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/aes/cifrar?modo=ECB",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "aes",
+                "cifrar"
+              ],
+              "query": [
+                {
+                  "key": "modo",
+                  "value": "ECB"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"mini.png\",\n  \"imagen\": \"{{imagen_base64}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cifrar (CBC)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "if (r.id_cifrada) {",
+                  "  pm.collectionVariables.set('id_cifrada', r.id_cifrada);",
+                  "  pm.visualizer.set(`<p>AES {{modo}} - {{ancho}}x{{alto}} - id_cifrada {{id}}</p><img style=\"image-rendering:pixelated;width:480px\" src=\"data:image/png;base64,{{img}}\">`,",
+                  "    { img: r.imagen_cifrada, modo: r.modo, ancho: r.imagen_original.ancho, alto: r.imagen_original.alto, id: r.id_cifrada });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/aes/cifrar?modo=CBC",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "aes",
+                "cifrar"
+              ],
+              "query": [
+                {
+                  "key": "modo",
+                  "value": "CBC"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"mini.png\",\n  \"imagen\": \"{{imagen_base64}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cifrar (CFB)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "if (r.id_cifrada) {",
+                  "  pm.collectionVariables.set('id_cifrada', r.id_cifrada);",
+                  "  pm.visualizer.set(`<p>AES {{modo}} - {{ancho}}x{{alto}} - id_cifrada {{id}}</p><img style=\"image-rendering:pixelated;width:480px\" src=\"data:image/png;base64,{{img}}\">`,",
+                  "    { img: r.imagen_cifrada, modo: r.modo, ancho: r.imagen_original.ancho, alto: r.imagen_original.alto, id: r.id_cifrada });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/aes/cifrar?modo=CFB",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "aes",
+                "cifrar"
+              ],
+              "query": [
+                {
+                  "key": "modo",
+                  "value": "CFB"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"mini.png\",\n  \"imagen\": \"{{imagen_base64}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Descifrar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const r = pm.response.json();",
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "if (r.imagen) {",
+                  "  pm.visualizer.set(`<p>{{nombre}} ({{formato}})</p><img style=\"image-rendering:pixelated;width:480px\" src=\"data:image/{{formato}};base64,{{img}}\">`,",
+                  "    { img: r.imagen, nombre: r.nombre, formato: r.formato });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/aes/descifrar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "aes",
+                "descifrar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_cifrada\": {{id_cifrada}}\n}"
+            }
+          }
+        }
+      ],
+      "description": "Llave fija AES-256 (en AES.java): no se envía. Cifrar: elige el modo con ?modo=ECB|CBC|CFB. Descifrar: solo id_cifrada; la API usa el modo y el IV guardados en imagenes_cifradas."
+    }
+  ]
+}

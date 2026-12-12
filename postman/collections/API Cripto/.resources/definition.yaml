@@ -1,0 +1,10 @@
+$kind: collection
+description: |-
+  Cifrado de imágenes (AES, DES, Hill, RSA). La API corre en http://localhost:3001 con docker compose.
+
+  Flujo: ejecuta 'Cifrar (ECB)' y después 'Descifrar' (el modo se toma de la BD). Los scripts guardan id_cifrada y llave en las variables de la colección. Abre la pestaña 'Visualize' de la respuesta para ver la imagen.
+variables:
+  base_url: http://localhost:3001/cripto/api
+  imagen_base64: iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAYAAABU1PscAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAE9SURBVFhH7ZLBbcMwDEW1Wm9eJXeN42vn8CrtJCxoO43y+QtREoUkaB7w0IIoxEe4SV6chINXwx6wrsfPnESSmkVkO37f8I8fDxywHQdo6PUQJesRMHsS7g/YA79E1u32BbJec36B/WvcSClVnU2xQcOzSFqOQ5bzgGWFfydfODqL5pcxrMVfPlOfBD79AwzqcQfDvBL4lIAhI5owrwQ+BTBgVBPmlcCnAAaMasK8Evi0AJdHaMK8Evi0AJdHaMK8Evi0AJdHaMK8Evi0AJdHaMK8Evi0AJdHaMK8Evj0BBdHG0H1FVwaaQTVV3BppBFUX8GlEX5cvrtkvA/oEcO8MqoHKBgwKoZ5ZfyPAxSMGBHDvDLcBygY0qOCYV4ZTQcoGNTiFQzzymg+QMEwj7MYehkjmbOZv2Ey7wMezQ8DM/yL/bp1EwAAAABJRU5ErkJggg==
+  id_cifrada: ""
+  llave: ""

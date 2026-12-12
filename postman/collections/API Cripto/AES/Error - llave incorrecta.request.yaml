@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{base_url}}/aes/descifrar"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "id_cifrada": {{id_cifrada}},
+      "llave": "AAAAAAAAAAAAAAAAAAAAAA=="
+    }
+order: 4000

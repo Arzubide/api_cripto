@@ -13,7 +13,7 @@
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <jersey.version>2.45</jersey.version>
-    <mariadb.version>3.5.1</mariadb.version>
+    <mysql.version>8.4.0</mysql.version>
   </properties>
 
   <dependencies>
@@ -37,9 +37,9 @@
 
     <!-- Driver JDBC: lo provee Tomcat (se copia a $CATALINA_HOME/lib en el Dockerfile) -->
     <dependency>
-      <groupId>org.mariadb.jdbc</groupId>
-      <artifactId>mariadb-java-client</artifactId>
-      <version>${mariadb.version}</version>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+      <version>${mysql.version}</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>
@@ -68,7 +68,7 @@
             <phase>package</phase>
             <goals><goal>copy-dependencies</goal></goals>
             <configuration>
-              <includeArtifactIds>mariadb-java-client</includeArtifactIds>
+              <includeArtifactIds>mysql-connector-j</includeArtifactIds>
               <outputDirectory>${project.build.directory}/tomcat-lib</outputDirectory>
             </configuration>
           </execution>

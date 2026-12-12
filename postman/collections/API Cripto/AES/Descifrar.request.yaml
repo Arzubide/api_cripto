@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{base_url}}/aes/descifrar"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "id_cifrada": {{id_cifrada}},
+      "llave": "{{llave}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const r = pm.response.json();
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      if (r.imagen) {
+        pm.visualizer.set(`<p>{{nombre}} ({{formato}})</p><img style="image-rendering:pixelated;width:480px" src="data:image/{{formato}};base64,{{img}}">`,
+          { img: r.imagen, nombre: r.nombre, formato: r.formato });
+      }
+    language: text/javascript
+order: 3000

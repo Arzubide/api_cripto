@@ -15,6 +15,6 @@
     testOnBorrow="true"
     username="root"
     password="root"
-    driverClassName="org.mariadb.jdbc.Driver"
-    url="jdbc:mariadb://db:3306/cripto"/>
+    driverClassName="com.mysql.cj.jdbc.Driver"
+    url="jdbc:mysql://db:3306/cripto?serverTimezone=UTC&amp;useSSL=false&amp;allowPublicKeyRetrieval=true"/>
 </Context>
