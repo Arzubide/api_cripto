@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{base_url}}/estado"
+method: GET
+order: 3000

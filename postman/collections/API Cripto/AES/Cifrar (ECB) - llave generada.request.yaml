@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{base_url}}/aes/cifrar?modo=ECB"
+method: POST
+headers:
+  Content-Type: application/json
+queryParams:
+  modo: ECB
+body:
+  type: text
+  content: |-
+    {
+      "nombre": "mini.png",
+      "imagen": "{{imagen_base64}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const r = pm.response.json();
+      pm.test('200 OK', () => pm.response.to.have.status(200));
+      if (r.id_cifrada) {
+        pm.collectionVariables.set('id_cifrada', r.id_cifrada);
+        pm.collectionVariables.set('llave', r.llave);
+        pm.visualizer.set(`<p>Imagen cifrada ({{modo}}) {{ancho}}x{{alto}}</p><img style="image-rendering:pixelated;width:480px" src="data:image/png;base64,{{img}}">`,
+          { img: r.imagen_cifrada, modo: r.modo, ancho: r.imagen_original.ancho, alto: r.imagen_original.alto });
+      }
+    language: text/javascript
+order: 1000
