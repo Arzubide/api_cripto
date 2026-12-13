@@ -31,6 +31,17 @@ public final class Respuestas
     return Response.status(status).type(MediaType.APPLICATION_JSON).entity(new Respuesta(mensaje)).build();
   }
 
+  /**
+   * 200 con un archivo binario (imagen, .bin, ...).
+   * descargar = true agrega Content-Disposition: attachment para que el navegador lo baje.
+   */
+  public static Response archivo(byte[] bytes, String tipoMime, String nombre, boolean descargar)
+  {
+    return Response.ok(bytes, tipoMime)
+                   .header("Content-Disposition", (descargar ? "attachment" : "inline") + "; filename=\"" + nombre + "\"")
+                   .build();
+  }
+
   /** 400 Bad Request, igual que el código base del profesor. */
   public static Response error(String mensaje)
   {

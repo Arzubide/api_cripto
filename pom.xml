@@ -35,6 +35,13 @@
       <version>${jersey.version}</version>
     </dependency>
 
+    <!-- Subida de archivos (multipart/form-data) para las imágenes -->
+    <dependency>
+      <groupId>org.glassfish.jersey.media</groupId>
+      <artifactId>jersey-media-multipart</artifactId>
+      <version>${jersey.version}</version>
+    </dependency>
+
     <!-- Driver JDBC: lo provee Tomcat (se copia a $CATALINA_HOME/lib en el Dockerfile) -->
     <dependency>
       <groupId>org.mariadb.jdbc</groupId>
