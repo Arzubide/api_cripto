@@ -1,0 +1,41 @@
+name: api_cripto
+
+services:
+  # Base de datos MariaDB (compatible con MySQL) sobre Alpine Linux
+  db:
+    image: yobasystems/alpine-mariadb:latest
+    container_name: cripto_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root          # usuario: root / password: root
+      MYSQL_DATABASE: cripto
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+    # Paquetes grandes para poder guardar imágenes en LONGBLOB
+    command: ["--max-allowed-packet=256M"]
+    ports:
+      - "${DB_PORT:-3307}:3306"          # desde tu PC: localhost:3307
+    volumes:
+      - cripto_db_data:/var/lib/mysql                     # datos persistentes
+      - ./db/init:/docker-entrypoint-initdb.d:ro          # scripts .sql (solo en el primer arranque)
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # API REST en Tomcat 9 + Java 21
+  api:
+    build: .
+    container_name: cripto_api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      CATALINA_OPTS: "-Xms256m -Xmx1g"
+    ports:
+      - "${API_PORT:-8080}:8080"         # http://localhost:8080/cripto/api/hola
+
+volumes:
+  cripto_db_data:

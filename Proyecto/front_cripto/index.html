@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cripto · Cifrado de imágenes</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <span class="logo">🔐</span>
+      <div>
+        <h1>Cifrado de imágenes</h1>
+        <p class="sub">Hill · DES · AES · RSA &nbsp;|&nbsp; ECB · CBC · CFB</p>
+      </div>
+    </div>
+    <div class="conexion">
+      <label for="apiBase">API</label>
+      <input id="apiBase" type="text" spellcheck="false">
+      <button id="btnConectar" class="sec">Conectar</button>
+      <span id="estadoApi" class="pildora gris" title="">sin probar</span>
+    </div>
+  </header>
+
+  <nav class="pestanas">
+    <button data-tab="cifrar" class="activa">1. Cifrar y descifrar</button>
+    <button data-tab="comparar">2. Comparar modos</button>
+    <button data-tab="llaves">3. Llaves</button>
+    <button data-tab="historial">4. Historial</button>
+    <button data-tab="pixeles">5. Píxeles RGB</button>
+  </nav>
+
+  <main>
+    <!-- =========================================================== CIFRAR -->
+    <section id="tab-cifrar" class="tab activa">
+      <div class="rejilla dos">
+        <div class="tarjeta">
+          <h2>Imagen original</h2>
+          <input id="archivo" type="file" accept=".bmp,.png,.jpg,.jpeg,image/bmp,image/png,image/jpeg" hidden>
+          <div id="zonaArchivo" class="zona">
+            <p>Arrastra una imagen aquí o <a href="#" id="elegirArchivo">elige un archivo</a></p>
+            <p class="tenue">BMP, PNG o JPG (máx. 30 MB)</p>
+          </div>
+          <div class="fila">
+            <label>o usa una ya subida</label>
+            <select id="selImagen"><option value="">(ninguna)</option></select>
+            <button id="btnRecargarImagenes" class="sec" title="Recargar lista">↻</button>
+          </div>
+          <div id="infoImagen" class="info"></div>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Parámetros</h2>
+          <div class="form">
+            <label for="algoritmo">Algoritmo</label>
+            <select id="algoritmo"></select>
+
+            <label for="tamano">Tamaño de llave</label>
+            <select id="tamano"></select>
+
+            <label for="modo">Modo de operación</label>
+            <select id="modo"></select>
+
+            <label for="contenido">Qué se cifra</label>
+            <select id="contenido"></select>
+
+            <label for="llave">Llave <span id="ayudaLlave" class="tenue"></span></label>
+            <div>
+              <textarea id="llave" rows="3" spellcheck="false" placeholder="Genera una o escríbela"></textarea>
+              <div class="fila">
+                <button id="btnGenerarLlave" class="sec">Generar llave</button>
+                <button id="btnValidarLlave" class="sec">Validar</button>
+              </div>
+              <div id="detalleLlave" class="info"></div>
+            </div>
+
+            <label for="iv">IV (hex) <span class="tenue">opcional</span></label>
+            <input id="iv" type="text" spellcheck="false" placeholder="Vacío = el servidor genera uno">
+          </div>
+          <button id="btnCifrar" class="pri ancho">Cifrar imagen</button>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>Resultado</h2>
+        <div class="rejilla tres">
+          <figure>
+            <figcaption>Original</figcaption>
+            <div class="marco"><img id="imgOriginal" alt=""></div>
+          </figure>
+          <figure>
+            <figcaption>Cifrada <span id="tagCifrada" class="tenue"></span></figcaption>
+            <div class="marco"><img id="imgCifrada" alt="" crossorigin="anonymous"></div>
+            <div id="descargasCifrada" class="enlaces"></div>
+          </figure>
+          <figure>
+            <figcaption>Recuperada (descifrada)</figcaption>
+            <div class="marco"><img id="imgRecuperada" alt=""></div>
+            <div id="descargasRecuperada" class="enlaces"></div>
+          </figure>
+        </div>
+        <div id="infoCifrado" class="info"></div>
+
+        <div id="panelDescifrar" class="descifrar oculto">
+          <h3>Descifrar</h3>
+          <div class="form">
+            <label for="llaveDescifrar">Llave <span id="ayudaLlaveDescifrar" class="tenue"></span></label>
+            <textarea id="llaveDescifrar" rows="2" spellcheck="false"></textarea>
+            <label for="ivDescifrar">IV <span class="tenue">opcional (si no, usa el guardado)</span></label>
+            <input id="ivDescifrar" type="text" spellcheck="false">
+          </div>
+          <button id="btnDescifrar" class="pri">Descifrar y validar SHA-256</button>
+        </div>
+        <div id="validacion"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= COMPARAR -->
+    <section id="tab-comparar" class="tab">
+      <div class="tarjeta">
+        <h2>Comparar ECB, CBC y CFB con la misma imagen y llave</h2>
+        <p class="tenue">Usa la imagen elegida en la pestaña 1. Cifra con los tres modos y mide cada resultado en el navegador
+          (entropía y correlación entre píxeles vecinos). Una buena cifra tiene entropía cercana a 8 y correlación cercana a 0.</p>
+        <div class="form linea">
+          <label for="cmpAlgoritmo">Algoritmo</label>
+          <select id="cmpAlgoritmo"></select>
+          <label for="cmpTamano">Tamaño</label>
+          <select id="cmpTamano"></select>
+          <button id="btnComparar" class="pri">Comparar los 3 modos</button>
+        </div>
+        <div id="cmpInfo" class="info"></div>
+        <div id="cmpResultados" class="rejilla cuatro"></div>
+        <div id="cmpTabla"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================== LLAVES -->
+    <section id="tab-llaves" class="tab">
+      <div class="rejilla dos">
+        <div class="tarjeta">
+          <h2>Generar llave</h2>
+          <div class="form">
+            <label for="llAlgoritmo">Algoritmo</label>
+            <select id="llAlgoritmo"></select>
+            <label for="llTamano">Tamaño</label>
+            <select id="llTamano"></select>
+          </div>
+          <button id="btnLlGenerar" class="pri">Generar</button>
+          <div id="llResultado" class="info"></div>
+        </div>
+        <div class="tarjeta">
+          <h2>Validar llave</h2>
+          <div class="form">
+            <label for="vlAlgoritmo">Algoritmo</label>
+            <select id="vlAlgoritmo"></select>
+            <label for="vlLlave">Llave</label>
+            <textarea id="vlLlave" rows="3" spellcheck="false"></textarea>
+            <label for="vlPrivada">Privada <span class="tenue">(solo RSA, para ver si son pareja)</span></label>
+            <textarea id="vlPrivada" rows="2" spellcheck="false"></textarea>
+          </div>
+          <button id="btnVlValidar" class="pri">Validar</button>
+          <div id="vlResultado" class="info"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== HISTORIAL -->
+    <section id="tab-historial" class="tab">
+      <div class="tarjeta">
+        <div class="titulo-fila">
+          <h2>Imágenes cifradas</h2>
+          <div class="fila">
+            <label class="boton sec">Importar .json <input id="importarJson" type="file" accept=".json,application/json" hidden></label>
+            <button id="btnRecargarHistorial" class="sec">↻ Recargar</button>
+          </div>
+        </div>
+        <div id="listaCifradas" class="galeria"></div>
+      </div>
+      <div class="tarjeta">
+        <h2>Imágenes (originales y recuperadas)</h2>
+        <div id="listaImagenes" class="galeria"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= PIXELES -->
+    <section id="tab-pixeles" class="tab">
+      <div class="tarjeta">
+        <h2>Componentes RGB y comparación SHA-256</h2>
+        <div class="form linea">
+          <label for="pxImagen">Imagen</label>
+          <select id="pxImagen"></select>
+          <label for="pxX">x</label><input id="pxX" type="number" value="0" min="0" class="corto">
+          <label for="pxY">y</label><input id="pxY" type="number" value="0" min="0" class="corto">
+          <label for="pxTam">bloque</label>
+          <select id="pxTam"><option>4</option><option selected>8</option><option>16</option></select>
+          <button id="btnPixeles" class="pri">Ver píxeles</button>
+          <a id="pxCsv" class="boton sec" href="#" target="_blank">Descargar CSV</a>
+        </div>
+        <div id="pxInfo" class="info"></div>
+        <div id="pxTabla" class="tabla-px"></div>
+      </div>
+      <div class="tarjeta">
+        <h2>Comparar dos imágenes</h2>
+        <div class="form linea">
+          <label for="cmpA">A</label><select id="cmpA"></select>
+          <label for="cmpB">B</label><select id="cmpB"></select>
+          <button id="btnCompararImagenes" class="pri">Comparar</button>
+        </div>
+        <div id="cmpImgResultado"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="aviso" class="aviso oculto"></div>
+
+  <!-- Scripts clásicos (no módulos) para que funcione abriendo index.html con doble clic -->
+  <script src="js/api.js"></script>
+  <script src="js/metricas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

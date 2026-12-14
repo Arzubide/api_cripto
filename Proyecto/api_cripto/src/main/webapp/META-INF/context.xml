@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Pool de conexiones que administra Tomcat.
+  "db" es el nombre del servicio de la base de datos en docker-compose.yml
+-->
+<Context>
+  <Resource
+    name="jdbc/datasource_cripto"
+    auth="Container"
+    type="javax.sql.DataSource"
+    maxTotal="50"
+    maxIdle="10"
+    maxWaitMillis="10000"
+    validationQuery="SELECT 1"
+    testOnBorrow="true"
+    username="root"
+    password="root"
+    driverClassName="org.mariadb.jdbc.Driver"
+    url="jdbc:mariadb://db:3306/cripto"/>
+</Context>

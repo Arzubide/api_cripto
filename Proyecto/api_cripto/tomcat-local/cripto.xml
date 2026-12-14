@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  cripto.xml  (solo para correr SIN Docker, con Tomcat 9 instalado en Windows)
+
+  Cópialo a:  <carpeta de Tomcat>\conf\Catalina\localhost\cripto.xml
+  Tomcat usa este archivo en lugar de META-INF/context.xml del .war, así que aquí
+  la BD es localhost:3306 (tu MariaDB local) en vez de "db" (el contenedor de Docker).
+  Cambia username/password si tu MariaDB usa otros.
+-->
+<Context>
+  <Resource
+    name="jdbc/datasource_cripto"
+    auth="Container"
+    type="javax.sql.DataSource"
+    maxTotal="50"
+    maxIdle="10"
+    maxWaitMillis="10000"
+    validationQuery="SELECT 1"
+    testOnBorrow="true"
+    username="root"
+    password="root"
+    driverClassName="org.mariadb.jdbc.Driver"
+    url="jdbc:mariadb://localhost:3306/cripto"/>
+</Context>
